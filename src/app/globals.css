@@ -35,6 +35,11 @@ body {
     animation: none;
   }
 
+  .motion-opacity:hover,
+  .motion-opacity:focus-visible {
+    transform: none;
+  }
+
   .motion-colour,
   .motion-opacity {
     transition: none;
