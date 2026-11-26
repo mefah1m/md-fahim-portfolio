@@ -1,0 +1,135 @@
+import Image from "next/image";
+
+import { Container } from "@/components/layout";
+import { ACTIVITY_POSTS } from "@/constants/activities";
+import { CERTIFICATIONS } from "@/constants/certifications";
+import { formatDate } from "@/utils/formatDate";
+
+import { CertificationCard } from "@/components/certifications/CertificationCard";
+
+type FeedEntry =
+  | {
+      readonly id: string;
+      readonly type: "activity";
+      readonly post: (typeof ACTIVITY_POSTS)[number];
+    }
+  | {
+      readonly id: string;
+      readonly type: "certification";
+      readonly certification: (typeof CERTIFICATIONS)[number];
+    };
+
+const ACTIVITY_ENTRIES: readonly FeedEntry[] = ACTIVITY_POSTS.map((post) => ({
+  id: `activity-${post.id}`,
+  type: "activity" as const,
+  post,
+}));
+
+const CERTIFICATION_ENTRIES: readonly FeedEntry[] = CERTIFICATIONS.map(
+  (certification) => ({
+    id: `certification-${certification.id}`,
+    type: "certification" as const,
+    certification,
+  }),
+);
+
+const FEED_ENTRIES: readonly FeedEntry[] = [
+  ...ACTIVITY_ENTRIES.filter(
+    (entry) => entry.type === "activity" && entry.post.placement === "before-claude",
+  ),
+  ...CERTIFICATION_ENTRIES.filter(
+    (entry) =>
+      entry.type === "certification" &&
+      entry.certification.issuer === "Claude Academy",
+  ),
+  ...ACTIVITY_ENTRIES.filter(
+    (entry) => entry.type === "activity" && entry.post.placement === "after-claude",
+  ),
+  ...CERTIFICATION_ENTRIES.filter(
+    (entry) =>
+      entry.type === "certification" &&
+      entry.certification.issuer !== "Claude Academy",
+  ),
+];
+
+function ActivityCard({
+  post,
+  priority,
+}: {
+  readonly post: (typeof ACTIVITY_POSTS)[number];
+  readonly priority: boolean;
+}): React.ReactElement {
+  return (
+    <article className="border border-border bg-surface p-5 sm:p-6">
+      <h2 className="font-mono text-lg font-semibold text-text">{post.title}</h2>
+      {post.date ? (
+        <time
+          className="mt-2 block font-mono text-small text-accent"
+          dateTime={post.date}
+        >
+          {formatDate(post.date)}
+        </time>
+      ) : null}
+      {post.image ? (
+        <figure className="relative mt-4 aspect-video overflow-hidden border border-border bg-bg">
+          <Image
+            src={post.image.src}
+            alt={post.image.alt}
+            fill
+            loading={priority ? "eager" : "lazy"}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-contain"
+          />
+        </figure>
+      ) : null}
+      <p className="mt-4 leading-relaxed text-text">{post.caption}</p>
+    </article>
+  );
+}
+
+export function ActivityFeed(): React.ReactElement {
+  return (
+    <section className="py-12 sm:py-16 lg:py-24">
+      <Container>
+        <p className="mb-4 font-mono text-label text-accent">~/activities$</p>
+        <h1 className="font-mono text-3xl font-bold leading-tight text-text sm:text-4xl">
+          Activities
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text-muted">
+          Photos and notes from what you are learning and doing. Certification
+          posts appear here too.
+        </p>
+        {FEED_ENTRIES.length > 0 ? (
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEED_ENTRIES.map((entry, index) =>
+              entry.type === "certification" ? (
+                <CertificationCard
+                  key={entry.id}
+                  certification={entry.certification}
+                  activityPost
+                  priority={index === 0}
+                />
+              ) : (
+                <ActivityCard
+                  key={entry.id}
+                  post={entry.post}
+                  priority={index === 0}
+                />
+              ),
+            )}
+          </div>
+        ) : (
+          <div className="mt-10 border border-border bg-surface p-6 sm:p-8">
+            <p className="font-mono text-lg font-semibold text-text">
+              No activity posts yet.
+            </p>
+            <p className="mt-2 max-w-2xl leading-relaxed text-text-muted">
+              When you share photos and captions, they can be added here.
+              Certifications will also appear in this feed automatically.
+            </p>
+          </div>
+        )}
+      </Container>
+    </section>
+  );
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Fahim | Full Stack Developer in Training</title>
+  <desc id="description">Terminal portfolio for Fahim, an Auckland IT student.</desc>
+  <rect width="1200" height="630" fill="#0A0E0B"/>
+  <rect x="48" y="48" width="1104" height="534" rx="12" fill="#111713" stroke="#26332B" stroke-width="4"/>
+  <rect x="48" y="48" width="1104" height="76" rx="12" fill="#18201B"/>
+  <circle cx="88" cy="86" r="10" fill="#FF7B7B"/>
+  <circle cx="124" cy="86" r="10" fill="#FFC247"/>
+  <circle cx="160" cy="86" r="10" fill="#3DFF8A"/>
+  <text x="88" y="250" fill="#3DFF8A" font-family="monospace" font-size="46">&gt; fahim_</text>
+  <text x="88" y="330" fill="#E6EDE8" font-family="monospace" font-size="58" font-weight="700">Full Stack Developer</text>
+  <text x="88" y="400" fill="#9DB0A3" font-family="sans-serif" font-size="34">in training · Auckland, New Zealand</text>
+</svg>
