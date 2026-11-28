@@ -66,4 +66,17 @@ export const ACTIVITY_POSTS: readonly ActivityPost[] = [
       alt: "Students presenting their analysis of KRY10 and Māori business concepts",
     },
   },
+  {
+    id: "comp511-vend-presentation",
+    title: "Vend Presentation — COMP511",
+    placement: "after-claude",
+    caption:
+      "Last presentation of COMP511 IT Professional Skills done. 🎤 My group and I presented on Vend, the Auckland-born cloud POS. We looked at a real customer problem, found the causes, compared solutions, and built a plan for the CEO. COMP511 showed me that being good at IT is not only about code — it is also about how you think, write and speak. Key takeaways included PESTLE analysis, professional writing, problem solving, customer service, teamwork, presenting, NZ board-meeting etiquette, and Māori culture at work. 🚀 Big thanks to Arpon, Srabon and Robin, and to our lecturer for the feedback all trimester. 🙌",
+    learning:
+      "IT professionals need PESTLE analysis, clear professional writing, calm customer service, teamwork, confident presenting, board-meeting etiquette, and cultural awareness — alongside strong technical skills.",
+    image: {
+      src: "/images/activities/comp511-vend-presentation.png",
+      alt: "A student presenting the Vend Auckland cloud POS project during COMP511",
+    },
+  },
 ];
