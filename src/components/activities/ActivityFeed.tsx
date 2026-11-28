@@ -92,9 +92,16 @@ function ActivityCard({
           <p className="font-mono text-label uppercase tracking-[0.14em] text-accent">
             Learning
           </p>
-          <p className="mt-2 text-small leading-relaxed text-text-muted">
-            {post.learning}
-          </p>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Learning topics">
+            {post.learning.map((topic) => (
+              <li
+                key={topic}
+                className="border border-border bg-surface px-2.5 py-1.5 font-mono text-xs leading-tight text-text-muted"
+              >
+                {topic}
+              </li>
+            ))}
+          </ul>
         </div>
       </aside>
     </article>
