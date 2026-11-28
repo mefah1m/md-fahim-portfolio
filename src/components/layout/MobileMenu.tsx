@@ -71,7 +71,7 @@ export function MobileMenu({
     <aside
       ref={panelRef}
       id="mobile-navigation"
-      className="fixed inset-0 z-40 flex flex-col bg-bg px-4 py-4 md:hidden"
+      className="fixed inset-0 z-40 flex flex-col bg-bg px-4 py-4 lg:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"

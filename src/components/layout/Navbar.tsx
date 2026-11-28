@@ -52,8 +52,8 @@ export function Navbar({
     <>
       <header
         className={cn(
-          "sticky top-0 z-30 border-b border-transparent transition-colors",
-          isScrolled && "border-border bg-surface/95 backdrop-blur",
+          "sticky top-0 z-30 border-b border-transparent bg-bg/85 backdrop-blur transition-colors",
+          isScrolled && "border-border",
         )}
       >
         <Container className="flex min-h-16 items-center justify-between gap-4">
@@ -68,7 +68,7 @@ export function Navbar({
             </span>
           </Link>
 
-          <nav className="hidden md:block" aria-label="Primary">
+          <nav className="hidden lg:block" aria-label="Primary">
             <ul className="flex items-center gap-2">
               {items.map((item) => {
                 const isActive = isActiveRoute(pathname, item.href);
@@ -92,13 +92,13 @@ export function Navbar({
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <ThemeToggle />
             </div>
             <button
               ref={menuButtonRef}
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border-control text-label text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:hidden"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border-control text-label text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
               onClick={() => setIsMenuOpen(true)}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"

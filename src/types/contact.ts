@@ -7,6 +7,6 @@ export interface ContactFormValues {
 }
 
 export type ContactField = "name" | "email" | "subject" | "message";
-export type ContactStatus = "idle" | "sending" | "success";
+export type ContactStatus = "idle" | "sending" | "success" | "error";
 
 export type ContactErrors = Partial<Record<ContactField, string>>;

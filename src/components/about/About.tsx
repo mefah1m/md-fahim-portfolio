@@ -1,5 +1,8 @@
+import Image from "next/image";
+
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout";
+import { SkillIcon } from "@/components/ui/SkillIcon";
 
 const JOURNEY = [
   ["DIU, Dhaka", "Started Computer Science and Engineering"],
@@ -93,7 +96,7 @@ function SectionHeading({
         className="scroll-mt-24 font-mono text-2xl font-semibold leading-tight text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-3xl"
       >
         <span aria-hidden="true" className="text-accent">
-          $ 
+          {"$ "}
         </span>
         {children}
       </h2>
@@ -151,12 +154,16 @@ export function About(): React.ReactElement {
                 skills through practical projects.
               </p>
             </div>
-            <div
-              className="order-1 flex aspect-square w-3/5 max-w-72 items-center justify-center justify-self-center rounded-lg border border-accent bg-surface font-mono text-6xl font-bold text-accent lg:order-2 lg:w-full"
-              role="img"
-              aria-label="Fahim initials placeholder; profile photo to be added"
-            >
-              F
+            <div className="relative order-1 aspect-[4/5] w-3/5 max-w-72 justify-self-center overflow-hidden rounded-lg border border-accent bg-surface shadow-[8px_8px_0_var(--color-border)] lg:order-2 lg:w-full">
+              <Image
+                src="/images/fahim-profile.png"
+                alt="Fahim seated wearing a white suit"
+                fill
+                sizes="(max-width: 1024px) 60vw, 288px"
+                className="object-cover object-[50%_20%]"
+                unoptimized
+                priority
+              />
             </div>
           </div>
         </Container>
@@ -241,7 +248,10 @@ export function About(): React.ReactElement {
                       key={name}
                       className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 font-sans text-base last:border-b-0 last:pb-0"
                     >
-                      <span className="text-text">{name}</span>
+                      <span className="flex items-center gap-2 text-text">
+                        <SkillIcon name={name} />
+                        {name}
+                      </span>
                       <span className="rounded-sm border border-border-control px-2 py-1 font-mono text-label text-accent">
                         {level}
                       </span>
@@ -325,7 +335,7 @@ export function About(): React.ReactElement {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button href="/projects">View projects</Button>
             <Button href="/resume" variant="secondary">
-              See resume
+              See experience
             </Button>
             <Button href="/contact" variant="link">
               Contact <span aria-hidden="true">→</span>

@@ -4,6 +4,8 @@ export const PRIMARY_NAVIGATION: readonly NavigationItem[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
-  { href: "/resume", label: "Resume" },
+  { href: "/resume", label: "Experience" },
+  { href: "/certifications", label: "Certifications" },
+  { href: "/activities", label: "Activities" },
   { href: "/contact", label: "Contact" },
 ];

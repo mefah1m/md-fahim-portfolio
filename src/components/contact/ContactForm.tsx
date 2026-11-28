@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { CONTACT_LIMITS } from "@/constants/contact";
+import { CONTACT_LIMITS, FORMSPREE_FORM_ID } from "@/constants/contact";
 import { validateContactForm } from "@/lib/contactValidation";
 import type { ContactErrors, ContactFormValues, ContactStatus } from "@/types/contact";
 
@@ -22,44 +22,115 @@ export function ContactForm(): React.ReactElement {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<ContactStatus>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
 
   const handleChange = (field: keyof ContactFormValues, value: string): void => {
     setValues((current) => ({ ...current, [field]: value }));
-    if (field !== "website") setErrors((current) => ({ ...current, [field]: undefined }));
+    if (field !== "website") {
+      setErrors((current) => {
+        const nextErrors = { ...current };
+        delete nextErrors[field];
+        return nextErrors;
+      });
+    }
+    if (status === "error" || status === "success") {
+      setStatus("idle");
+      setStatusMessage("");
+    }
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (
+    event: React.FormEvent<HTMLFormElement>,
+  ): Promise<void> => {
     event.preventDefault();
     const nextErrors = validateContactForm(values);
     setErrors(nextErrors);
-    const errorFields = Object.keys(nextErrors) as (keyof ContactErrors)[];
-    if (errorFields.length > 0) {
-      document.getElementById("contact-error-summary")?.focus();
+    const firstInvalidField = (
+      ["name", "email", "subject", "message"] as const
+    ).find((field) => nextErrors[field]);
+
+    if (Object.values(nextErrors).some(Boolean)) {
+      setStatus("idle");
+      setStatusMessage("");
+      window.setTimeout(
+        () =>
+          document
+            .getElementById(firstInvalidField ?? "contact-error-summary")
+            ?.focus(),
+        0,
+      );
+      return;
     }
-    const firstInvalidField = (["name", "email", "message"] as const).find((field) => nextErrors[field]);
-    if (firstInvalidField) {
-      window.setTimeout(() => document.getElementById(firstInvalidField)?.focus(), 0);
+
+    if (values.website.trim()) return;
+
+    const formId = FORMSPREE_FORM_ID;
+    if (!formId || !/^[a-z0-9]+$/i.test(formId)) {
+      setStatus("error");
+      setStatusMessage(
+        "The contact form is not connected yet. Please use the email address on this page.",
+      );
+      window.setTimeout(() => document.getElementById("contact-status")?.focus(), 0);
       return;
     }
 
     setStatus("sending");
-    window.setTimeout(() => {
+    setStatusMessage("");
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${formId}`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          subject: values.subject.trim() || `Portfolio message from ${values.name.trim()}`,
+          message: values.message.trim(),
+          _gotcha: values.website.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        setStatusMessage(
+          "Formspree could not accept your message. Please try again or use the email address on this page.",
+        );
+        window.setTimeout(() => document.getElementById("contact-status")?.focus(), 0);
+        return;
+      }
+
       setStatus("success");
+      setStatusMessage("Your message was sent. I’ll reply within 2 days.");
       setValues(INITIAL_VALUES);
       setErrors({});
       window.setTimeout(() => document.getElementById("contact-status")?.focus(), 0);
-    }, 700);
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      console.error("Contact form could not reach Formspree.", error);
+      setStatus("error");
+      setStatusMessage(
+        "Could not reach the email service. Please try again or use the email address on this page.",
+      );
+      window.setTimeout(() => document.getElementById("contact-status")?.focus(), 0);
+    }
   };
 
-  const handleSendAnother = (): void => {
+  const handleDismissStatus = (): void => {
     setStatus("idle");
     window.setTimeout(() => document.getElementById("name")?.focus(), 0);
   };
 
   return (
     <form id="form" noValidate onSubmit={handleSubmit} className="min-w-0">
-      <FormStatusPanel status={status} onSendAnother={handleSendAnother} />
-      {Object.keys(errors).length > 0 && (
+      <FormStatusPanel
+        message={statusMessage}
+        status={status}
+        onDismiss={handleDismissStatus}
+      />
+      {Object.values(errors).some(Boolean) && (
         <div
           id="contact-error-summary"
           tabIndex={-1}
@@ -130,7 +201,7 @@ export function ContactForm(): React.ReactElement {
           <CharacterCounter value={values.message} />
         </div>
         <input
-          name="website"
+          name="_gotcha"
           value={values.website}
           onChange={(event) => handleChange("website", event.target.value)}
           tabIndex={-1}
@@ -148,11 +219,8 @@ export function ContactForm(): React.ReactElement {
         {status === "sending" ? "Sending..." : "Send message"}
       </button>
       <p className="mt-4 font-sans text-small text-text-muted">
-        I use your details only to reply to you. Read the{" "}
-        <a href="/privacy" className="text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-          privacy page
-        </a>
-        .
+        Messages are delivered through Formspree. I use your details only to
+        respond.
       </p>
     </form>
   );

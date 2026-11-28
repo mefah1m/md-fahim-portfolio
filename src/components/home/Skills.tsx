@@ -10,20 +10,18 @@ export function Skills(): React.ReactElement {
   return (
     <section
       id="skills"
-      className="border-b border-border bg-surface py-16 lg:py-24"
+      className="relative border-b border-border bg-surface py-16 lg:py-24"
       aria-labelledby="skills-title"
     >
       <Container>
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-label text-accent" aria-hidden="true">
-              $
-            </p>
+            <p className="mb-3 font-mono text-label text-accent">02 / capability map</p>
             <h2
               id="skills-title"
-              className="font-mono text-2xl font-semibold leading-tight text-text sm:text-3xl"
+              className="font-mono text-4xl font-semibold leading-none tracking-[-0.05em] text-text sm:text-5xl"
             >
-              stack
+              My stack
             </h2>
           </div>
           <Link
@@ -34,7 +32,7 @@ export function Skills(): React.ReactElement {
           </Link>
         </div>
 
-        <p id="skills-description" className="mb-6 max-w-2xl font-sans text-base leading-relaxed text-text-muted">
+        <p id="skills-description" className="mb-8 max-w-2xl text-base leading-relaxed text-text-muted">
           A quick scan of the tools I use and the skills I am building.
         </p>
 

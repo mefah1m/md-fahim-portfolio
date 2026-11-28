@@ -7,20 +7,20 @@ import { createPageMetadata } from "@/config/seoMetadata";
 import { PERSON_STRUCTURED_DATA } from "@/constants/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Resume | Fahim, Full Stack Developer in Training",
+  title: "Experience | Fahim, Full Stack Developer in Training",
   description:
     "Selected experience of Fahim, an Auckland IT student building full stack web apps and learning AI.",
   path: "/resume",
 });
 
-export default function ResumePage(): React.ReactElement {
+export default function ExperiencePage(): React.ReactElement {
   return (
     <>
       <StructuredData
         data={{
           "@context": "https://schema.org",
           "@type": "ProfilePage",
-          name: "Resume | Fahim",
+          name: "Experience | Fahim",
           url: `${SITE_URL}/resume`,
           mainEntity: PERSON_STRUCTURED_DATA,
         }}

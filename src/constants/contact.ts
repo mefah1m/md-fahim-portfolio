@@ -1,5 +1,8 @@
 import type { EmailParts, SocialLink } from "@/types/navigation";
 
+export const FORMSPREE_FORM_ID =
+  process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID?.trim() || "xqpqnozl";
+
 export const CONTACT_EMAIL_PARTS: EmailParts = {
   local: "fahimnz2005",
   domain: "gmail.com",

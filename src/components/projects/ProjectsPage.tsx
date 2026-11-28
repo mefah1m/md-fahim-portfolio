@@ -50,7 +50,7 @@ export function ProjectsPage({
               Contact
             </a>
             <a href="/resume" className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-control px-5 font-mono text-label font-semibold text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-              See resume
+              See experience
             </a>
           </div>
         </Container>

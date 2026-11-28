@@ -12,7 +12,7 @@ export function Experience(): React.ReactElement {
     >
       <Container>
         <p className="mb-4 font-mono text-label text-accent" aria-hidden="true">
-          ~/resume/experience$
+          ~/experience$
         </p>
         <h1
           id="experience-title"

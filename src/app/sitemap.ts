@@ -2,7 +2,15 @@ import type { MetadataRoute } from "next";
 
 import { SITE_LAST_MODIFIED, SITE_URL } from "@/config/site";
 
-const INDEXABLE_ROUTES = ["/", "/about", "/projects", "/resume", "/contact"] as const;
+const INDEXABLE_ROUTES = [
+  "/",
+  "/about",
+  "/projects",
+  "/resume",
+  "/certifications",
+  "/activities",
+  "/contact",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return INDEXABLE_ROUTES.map((route) => ({
