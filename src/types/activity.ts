@@ -8,5 +8,6 @@ export interface ActivityPost {
   readonly image?: {
     readonly src: string;
     readonly alt: string;
+    readonly fit?: "contain" | "cover";
   };
 }

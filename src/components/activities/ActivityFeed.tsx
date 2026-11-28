@@ -61,8 +61,13 @@ function ActivityCard({
   readonly priority: boolean;
 }): React.ReactElement {
   return (
-    <article className="flex h-full flex-col border border-border bg-surface p-5 sm:p-6">
-      <h2 className="font-mono text-lg font-semibold text-text">{post.title}</h2>
+    <article className="group flex h-full flex-col border border-border border-t-2 border-t-accent bg-surface p-5 transition-colors duration-200 hover:border-accent sm:p-6">
+      <p className="inline-flex w-fit border border-border bg-surface-2 px-2 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-accent">
+        Activity
+      </p>
+      <h2 className="mt-3 font-mono text-xl font-semibold leading-snug tracking-tight text-text">
+        {post.title}
+      </h2>
       {post.date ? (
         <time
           className="mt-2 block font-mono text-small text-accent"
@@ -72,14 +77,18 @@ function ActivityCard({
         </time>
       ) : null}
       {post.image ? (
-        <figure className="relative mt-4 aspect-video overflow-hidden border border-border bg-bg">
+        <figure className="relative mt-5 aspect-[4/3] overflow-hidden border border-border bg-surface-2">
           <Image
             src={post.image.src}
             alt={post.image.alt}
             fill
             loading={priority ? "eager" : "lazy"}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-contain"
+            className={
+              post.image.fit === "contain"
+                ? "object-contain p-2"
+                : "object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            }
           />
         </figure>
       ) : null}
@@ -88,15 +97,18 @@ function ActivityCard({
         className="mt-auto border-t border-border pt-5"
         aria-label={`Learning from ${post.title}`}
       >
-        <div className="border border-border bg-bg p-4">
-          <p className="font-mono text-label uppercase tracking-[0.14em] text-accent">
-            Learning
-          </p>
+        <div className="border border-border bg-surface-2 p-4">
+          <div className="flex items-center gap-3">
+            <p className="font-mono text-label font-semibold uppercase tracking-[0.14em] text-accent">
+              Learning focus
+            </p>
+            <span aria-hidden="true" className="h-px flex-1 bg-border" />
+          </div>
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Learning topics">
             {post.learning.map((topic) => (
               <li
                 key={topic}
-                className="border border-border bg-surface px-2.5 py-1.5 font-mono text-xs leading-tight text-text-muted"
+                className="border border-border bg-surface px-2.5 py-1.5 font-mono text-xs leading-tight text-text"
               >
                 {topic}
               </li>

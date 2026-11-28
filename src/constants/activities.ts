@@ -22,6 +22,7 @@ export const ACTIVITY_POSTS: readonly ActivityPost[] = [
     image: {
       src: "/images/activities/comp511-vend-presentation.png",
       alt: "A student presenting the Vend Auckland cloud POS project during COMP511",
+      fit: "contain",
     },
   },
   {
