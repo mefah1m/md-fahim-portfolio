@@ -6,6 +6,7 @@ import { CERTIFICATIONS } from "@/constants/certifications";
 import { formatDate } from "@/utils/formatDate";
 
 import { CertificationCard } from "@/components/certifications/CertificationCard";
+import { ActivityCaption } from "@/components/activities/ActivityCaption";
 
 type FeedEntry =
   | {
@@ -82,7 +83,7 @@ function ActivityCard({
           />
         </figure>
       ) : null}
-      <p className="mt-4 leading-relaxed text-text">{post.caption}</p>
+      <ActivityCaption id={post.id} caption={post.caption} />
       <aside
         className="mt-auto border-t border-border pt-5"
         aria-label={`Learning from ${post.title}`}
